@@ -45,4 +45,32 @@ To make it easier on everybody, it's best if we use a PR to diff what work was c
 
 ## Running Tests
 
-Write instructions for how a user executes the automated tests you created.
+### Setup
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -e .
+pip install -r requirements-test.txt
+playwright install chromium
+```
+
+### Unit Tests (no server required)
+
+```bash
+pytest tests/unit/ -v
+```
+
+### E2E Tests (Playwright / Chromium)
+
+The `flask_server` fixture starts the app automatically — no need to run it manually.
+
+```bash
+pytest tests/e2e/ -v --browser chromium
+```
+
+### Run Everything
+
+```bash
+pytest -v --browser chromium
+```
