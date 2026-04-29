@@ -11,7 +11,6 @@ $(document).ready(function() {
         try {
             var parsedData = JSON.parse(dimensionData);
 
-            // Transform the data to match API expectations
             var transformedData = {};
             $.each(parsedData, function(roomKey, roomData) {
                 transformedData[roomKey] = {
@@ -46,5 +45,8 @@ $(document).ready(function() {
         }
     }
 
-    setTimeout(insertPaintCalculations, 5000)
+    // Trigger calculations when the results modal is opened
+    $('#resultsModal').on('show.bs.modal', function() {
+        insertPaintCalculations();
+    });
 });
